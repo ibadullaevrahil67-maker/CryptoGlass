@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CryptoGlass Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js для онлайн-графика -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header glass">
+      <div class="brand">
+        <div class="brand-logo">₿</div>
+        <div class="brand-text">
+          <h1 class="brand-title">CryptoGlass Dashboard</h1>
+          <p class="brand-subtitle">Live crypto prices & charts</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="currency-select">
+          <span class="currency-label">Currency</span>
+          <div class="select-wrapper" id="currencySelectWrapper">
+            <button type="button" class="select-display" id="currencyDisplay">
+              <span id="currencyDisplayText">USD</span>
+              <span class="select-arrow">▾</span>
+            </button>
+            <ul class="select-menu" id="currencyMenu"></ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar glass">
+        <div class="search-block">
+          <label for="searchInput" class="search-label">Search coin</label>
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Bitcoin, Ethereum, Solana..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="list-header">
+          <span>Top coins</span>
+          <span class="list-sub">Market cap ranking</span>
+        </div>
+
+        <div id="coinList" class="coin-list">
+          <!-- Coins will be rendered here -->
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <section class="content glass">
+        <div id="placeholder" class="placeholder">
+          <h2>Choose a coin</h2>
+          <p>Select a cryptocurrency from the list on the left to see details and live chart.</p>
+        </div>
+
+        <div id="coinDetails" class="coin-details hidden">
+          <div class="coin-header">
+            <div class="coin-main">
+              <div class="coin-name-row">
+                <img id="coinIcon" class="coin-icon" src="" alt="" />
+                <div>
+                  <h2 id="coinName" class="coin-name">Bitcoin</h2>
+                  <div class="coin-symbol" id="coinSymbol">BTC</div>
+                </div>
+              </div>
+            </div>
+            <div class="coin-price-block">
+              <div class="coin-price" id="coinPrice">$0.00</div>
+              <div class="coin-change" id="coinChange">+0.00%</div>
+            </div>
+          </div>
+
+          <div class="coin-meta">
+            <div class="meta-item">
+              <span class="meta-label">Market Cap</span>
+              <span class="meta-value" id="coinMarketCap">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">24h Volume</span>
+              <span class="meta-value" id="coinVolume">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">24h High</span>
+              <span class="meta-value" id="coinHigh">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">24h Low</span>
+              <span class="meta-value" id="coinLow">—</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-header">
+              <h3>Last 30 days</h3>
+              <span class="chart-sub" id="chartCurrencyLabel">vs USD</span>
+            </div>
+            <canvas id="priceChart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
